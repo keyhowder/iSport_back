@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.isport.mapper.ReservationMapper">
+    <resultMap id="ReservationResultMap" type="com.isport.model.Reservation">
+        <id column="id" property="id" />
+        <result column="court_id" property="courtId" />
+        <result column="user_id" property="userId" />
+        <result column="user_name" property="userName" />
+        <result column="user_avatar" property="userAvatar" />
+        <result column="start_time" property="startTime" />
+        <result column="end_time" property="endTime" />
+        <result column="status" property="status" />
+        <result column="create_time" property="createTime" />
+        <result column="update_time" property="updateTime" />
+    </resultMap>
+
+    <insert id="insert" parameterType="com.isport.model.Reservation">
+        INSERT INTO reservation (court_id, user_id, user_name, user_avatar, start_time, end_time, status, create_time, update_time)
+        VALUES (#{courtId}, #{userId}, #{userName}, #{userAvatar}, #{startTime}, #{endTime}, #{status}, NOW(), NOW())
+    </insert>
+
+    <update id="updateStatus">
+        UPDATE reservation
+        SET status = #{status},
+            update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <select id="selectByTimeRange" resultMap="ReservationResultMap">
+        SELECT * FROM reservation
+        WHERE start_time &lt; #{endTime}
+        AND end_time > #{startTime}
+        AND status = 'RESERVED'
+    </select>
+
+    <select id="selectByCourtAndTimeRange" resultMap="ReservationResultMap">
+        SELECT * FROM reservation
+        WHERE court_id = #{courtId}
+        AND start_time &lt; #{endTime}
+        AND end_time > #{startTime}
+        AND status = 'RESERVED'
+    </select>
+
+    <select id="selectById" parameterType="java.lang.Integer" resultMap="ReservationResultMap">
+        SELECT * FROM reservation WHERE id = #{id}
+    </select>
+
+    <select id="selectByUserId" parameterType="java.lang.String" resultMap="ReservationResultMap">
+        SELECT * FROM reservation
+        WHERE user_id = #{userId}
+        AND status = 'RESERVED'
+        ORDER BY start_time DESC
+    </select>
+
+    <select id="selectActiveReservations" resultMap="ReservationResultMap">
+        SELECT * FROM reservation
+        WHERE court_id = #{courtId}
+        AND start_time &lt; #{endTime}
+        AND end_time > #{startTime}
+        AND status = 'RESERVED'
+    </select>
+</mapper>
