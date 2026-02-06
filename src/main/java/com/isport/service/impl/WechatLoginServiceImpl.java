@@ -3,10 +3,10 @@ package com.isport.service.impl;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.isport.mapper.LoginTokenMapper;
 import com.isport.mapper.UserMapper;
-import com.isport.model.LoginResponse;
-import com.isport.model.LoginToken;
-import com.isport.model.User;
-import com.isport.model.WechatLoginRequest;
+import com.isport.model.response.LoginResponse;
+import com.isport.model.entity.LoginToken;
+import com.isport.model.entity.User;
+import com.isport.model.request.WechatLoginRequest;
 import com.isport.service.WechatLoginService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -42,23 +42,18 @@ public class WechatLoginServiceImpl implements WechatLoginService {
     @Autowired
     private ObjectMapper objectMapper;
 
-    // 微信小程序AppID
     @Value("${wechat.appid:your-appid}")
     private String appId;
 
-    // 微信小程序AppSecret
     @Value("${wechat.appsecret:your-appsecret}")
     private String appSecret;
 
-    // 登录token过期时间（小时）
-    @Value("${wechat.token.expire:24}")
+    @Value("${wechat.token.expire:2}")
     private int tokenExpireHours;
 
-    // 是否启用mock模式（开发环境使用）
     @Value("${wechat.login.mock:false}")
     private boolean mockLogin;
 
-    // 测试用户ID（mock模式下使用）
     @Value("${wechat.login.mock.userId:1}")
     private Integer mockUserId;
 

@@ -1,8 +1,8 @@
 package com.isport.controller;
 
 import com.isport.common.Response;
-import com.isport.model.User;
-import com.isport.model.WechatLoginRequest;
+import com.isport.model.entity.User;
+import com.isport.model.request.WechatLoginRequest;
 import com.isport.service.WechatLoginService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -28,7 +28,7 @@ public class WechatLoginController {
      * 接收微信小程序code，调用微信API获取openid，生成登录token
      */
     @PostMapping("/login")
-    public Response<?> login(@Valid @RequestBody WechatLoginRequest request) {
+    public Response<?> login( WechatLoginRequest request) {
         try {
             logger.info("微信登录请求");
             var result = wechatLoginService.login(request);

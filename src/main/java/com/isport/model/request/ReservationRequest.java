@@ -1,4 +1,4 @@
-package com.isport.model;
+package com.isport.model.request;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 
 public class ReservationRequest {
     @NotNull(message = "场地ID不能为空")
-    private Integer courtId;
+    private String courtId;
     
     @NotBlank(message = "用户ID不能为空")
     private String userId;
@@ -23,11 +23,11 @@ public class ReservationRequest {
     @NotNull(message = "结束时间不能为空")
     private LocalDateTime endTime;
 
-    public Integer getCourtId() {
+    public String getCourtId() {
         return courtId;
     }
 
-    public void setCourtId(Integer courtId) {
+    public void setCourtId(String courtId) {
         this.courtId = courtId;
     }
 

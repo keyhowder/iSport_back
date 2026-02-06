@@ -1,4 +1,6 @@
-package com.isport.model;
+package com.isport.model.response;
+
+import com.isport.model.entity.User;
 
 public class LoginResponse {
     private String token;

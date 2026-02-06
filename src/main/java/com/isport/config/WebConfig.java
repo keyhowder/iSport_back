@@ -1,7 +1,7 @@
 package com.isport.config;
 
 import com.isport.interceptor.LoginInterceptor;
-import com.isport.interceptor.RequestLogInterceptor;
+import com.isport.interceptor.ControllerLogInterceptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
@@ -13,10 +13,14 @@ public class WebConfig implements WebMvcConfigurer {
     @Autowired
     private LoginInterceptor loginInterceptor;
     
+    @Autowired
+    private ControllerLogInterceptor controllerLogInterceptor;
+    
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        // 注册请求日志拦截器，拦截所有请求
-        registry.addInterceptor(new RequestLogInterceptor())
+        // 注册合并后的控制器日志拦截器，拦截所有请求
+        // 该拦截器包含了原RequestLogInterceptor和ControllerLogInterceptor的所有功能
+        registry.addInterceptor(controllerLogInterceptor)
                 .addPathPatterns("/**")
                 .excludePathPatterns("/error"); // 排除错误路径
         

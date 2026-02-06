@@ -5,34 +5,36 @@
 
 <mapper namespace="com.isport.mapper.ContentMapper">
     
-    <resultMap id="ContentResultMap" type="com.isport.model.Content">
+    <resultMap id="ContentResultMap" type="com.isport.model.entity.Content">
         <id column="id" property="id" />
         <result column="type" property="type" />
         <result column="data" property="data" />
+        <result column="create_time" property="createTime" />
+        <result column="update_time" property="updateTime" />
     </resultMap>
     
     <select id="findAll" resultMap="ContentResultMap">
-        SELECT id, type, data
+        SELECT id, type, data, create_time, update_time
         FROM content
         ORDER BY id DESC
     </select>
     
     <select id="findByType" resultMap="ContentResultMap">
-        SELECT id, type, data
+        SELECT id, type, data, create_time, update_time
         FROM content
         WHERE type = #{type}
     </select>
     
     <select id="findByTypeOrderByIdDesc" resultMap="ContentResultMap">
-        SELECT id, type, data
+        SELECT id, type, data, create_time, update_time
         FROM content
         WHERE type = #{type}
         ORDER BY id DESC
     </select>
     
-    <insert id="insert" parameterType="com.isport.model.Content">
-        INSERT INTO content (type, data)
-        VALUES (#{type}, #{data})
+    <insert id="insert" parameterType="com.isport.model.entity.Content">
+        INSERT INTO content (type, data, create_time, update_time)
+        VALUES (#{type}, #{data}, NOW(), NOW())
     </insert>
     
     <delete id="deleteById" parameterType="Long">

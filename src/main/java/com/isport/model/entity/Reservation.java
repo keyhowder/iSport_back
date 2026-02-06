@@ -1,16 +1,18 @@
-package com.isport.model;
+package com.isport.model.entity;
 
 import java.time.LocalDateTime;
 
 public class Reservation {
     private Integer id;
-    private Integer courtId;
+    private String shopId;
+    private String courtId;
     private String userId;
     private String userName;
     private String userAvatar;
     private LocalDateTime startTime;
     private LocalDateTime endTime;
     private String status;
+    private String bizDate;
     private LocalDateTime createTime;
     private LocalDateTime updateTime;
 
@@ -22,11 +24,19 @@ public class Reservation {
         this.id = id;
     }
 
-    public Integer getCourtId() {
+    public String getShopId() {
+        return shopId;
+    }
+
+    public void setShopId(String shopId) {
+        this.shopId = shopId;
+    }
+
+    public String getCourtId() {
         return courtId;
     }
 
-    public void setCourtId(Integer courtId) {
+    public void setCourtId(String courtId) {
         this.courtId = courtId;
     }
 
@@ -76,6 +86,14 @@ public class Reservation {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public String getBizDate() {
+        return bizDate;
+    }
+
+    public void setBizDate(String bizDate) {
+        this.bizDate = bizDate;
     }
 
     public LocalDateTime getCreateTime() {

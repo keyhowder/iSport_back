@@ -1,9 +1,9 @@
-package com.isport.model;
+package com.isport.model.entity;
 
 import java.time.LocalDateTime;
 
 public class CourtReservationStatus {
-    private Integer courtId;
+    private String courtId;
     private String courtName;
     private LocalDateTime startTime;
     private LocalDateTime endTime;
@@ -12,11 +12,11 @@ public class CourtReservationStatus {
     private String reservedBy;
     private String userAvatar;
 
-    public Integer getCourtId() {
+    public String getCourtId() {
         return courtId;
     }
 
-    public void setCourtId(Integer courtId) {
+    public void setCourtId(String courtId) {
         this.courtId = courtId;
     }
 

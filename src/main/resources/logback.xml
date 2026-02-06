@@ -2,7 +2,7 @@
 <configuration>
     
     <!-- 日志输出格式 -->
-    <property name="LOG_PATTERN" value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"/>
+    <property name="LOG_PATTERN" value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] [%X{traceId:-N/A}] %-5level %logger{36} - %msg%n"/>
     
     <!-- 日志文件路径 -->
     <property name="LOG_HOME" value="./logs"/>
@@ -63,6 +63,36 @@
         </encoder>
     </appender>
     
+    <!-- 控制器摘要日志文件输出 -->
+    <appender name="CONTROLLER_DIGEST_LOG" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_HOME}/app-controller-digest.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_HOME}/app-controller-digest.%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+            <maxFileSize>10MB</maxFileSize>
+            <maxHistory>30</maxHistory>
+            <totalSizeCap>1GB</totalSizeCap>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS},%msg%n</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+    
+    <!-- 控制器详细日志文件输出 -->
+    <appender name="CONTROLLER_DETAIL_LOG" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_HOME}/app-controller-detail.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_HOME}/app-controller-detail.%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+            <maxFileSize>10MB</maxFileSize>
+            <maxHistory>30</maxHistory>
+            <totalSizeCap>1GB</totalSizeCap>
+        </rollingPolicy>
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+    
     <!-- 根日志配置 -->
     <root level="info">
         <appender-ref ref="CONSOLE"/>
@@ -81,6 +111,18 @@
     <logger name="com.isport.interceptor.RequestLogInterceptor" level="info" additivity="false">
         <appender-ref ref="CONSOLE"/>
         <appender-ref ref="ACCESS_LOG"/>
+    </logger>
+    
+    <!-- 控制器摘要日志配置 -->
+    <logger name="com.isport.interceptor.ControllerDigestInterceptor" level="info" additivity="false">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="CONTROLLER_DIGEST_LOG"/>
+    </logger>
+    
+    <!-- 控制器详细日志配置 -->
+    <logger name="com.isport.interceptor.ControllerDetailInterceptor" level="info" additivity="false">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="CONTROLLER_DETAIL_LOG"/>
     </logger>
     
     <!-- 数据库访问日志配置 -->

@@ -1,4 +1,4 @@
-package com.isport.model;
+package com.isport.model.entity;
 
 import java.time.LocalDateTime;
 

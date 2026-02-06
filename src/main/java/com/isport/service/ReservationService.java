@@ -1,8 +1,8 @@
 package com.isport.service;
 
-import com.isport.model.CourtReservationStatus;
-import com.isport.model.Reservation;
-import com.isport.model.ReservationRequest;
+import com.isport.model.entity.CourtReservationStatus;
+import com.isport.model.entity.Reservation;
+import com.isport.model.request.ReservationRequest;
 import java.time.LocalDateTime;
 import java.util.List;
 

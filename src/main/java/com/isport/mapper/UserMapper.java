@@ -1,6 +1,6 @@
 package com.isport.mapper;
 
-import com.isport.model.User;
+import com.isport.model.entity.User;
 import java.time.LocalDateTime;
 
 public interface UserMapper {

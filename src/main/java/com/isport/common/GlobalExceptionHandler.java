@@ -35,7 +35,19 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentNotValidException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public Response<?> handleValidationException(MethodArgumentNotValidException e) {
-        logger.warn("Validation exception:", e);
+        StringBuilder errorDetails = new StringBuilder();
+        errorDetails.append("Validation exception details:\n");
+        errorDetails.append("Target object: " + e.getTarget() + "\n");
+        errorDetails.append("Field errors:\n");
+        
+        for (var fieldError : e.getBindingResult().getFieldErrors()) {
+            errorDetails.append("  Field: " + fieldError.getField() + ", ");
+            errorDetails.append("Rejected value: " + fieldError.getRejectedValue() + ", ");
+            errorDetails.append("Message: " + fieldError.getDefaultMessage() + "\n");
+        }
+        
+        logger.warn(errorDetails.toString(), e);
+        
         String message = e.getBindingResult().getFieldErrors().stream()
                 .map(fieldError -> fieldError.getField() + ": " + fieldError.getDefaultMessage())
                 .findFirst()
@@ -55,8 +67,24 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(HttpMessageNotReadableException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public Response<?> handleJsonParseException(HttpMessageNotReadableException e) {
-        logger.warn("JSON parse exception:", e);
-        return Response.fail(400, "Invalid JSON format");
+        StringBuilder errorDetails = new StringBuilder();
+        errorDetails.append("JSON parse exception details:\n");
+        errorDetails.append("Message: " + e.getMessage() + "\n");
+        
+        // 获取根本原因
+        Throwable rootCause = e.getRootCause();
+        if (rootCause != null) {
+            errorDetails.append("Root cause: " + rootCause.getClass().getName() + "\n");
+            errorDetails.append("Root cause message: " + rootCause.getMessage() + "\n");
+        }
+        
+        logger.warn(errorDetails.toString(), e);
+        
+        String errorMessage = "无效的JSON格式";
+        if (e.getMessage() != null) {
+            errorMessage += ": " + e.getMessage();
+        }
+        return Response.fail(400, errorMessage);
     }
     
     // 处理404异常

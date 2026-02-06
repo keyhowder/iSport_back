@@ -1,7 +1,6 @@
 package com.isport.controller;
 
-import com.isport.model.Content;
-import com.isport.model.ContentDTO;
+import com.isport.model.entity.Content;
 import com.isport.service.ContentService;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
@@ -55,19 +54,7 @@ public class CommonDataController {
         logger.info("Updated content: {}", updatedContent);
         return updatedContent;
     }
-    
-    // 使用DTO创建新内容（示例）
-    @PostMapping("/create/dto")
-    public Content createContentWithDTO(@Valid @RequestBody ContentDTO contentDTO) {
-        logger.info("Creating content with DTO: {}", contentDTO);
-        Content content = new Content();
-        content.setType(contentDTO.getType());
-        content.setData(contentDTO.getData());
-        Content createdContent = contentService.saveContent(content);
-        logger.info("Created content: {}", createdContent);
-        return createdContent;
-    }
-    
+
     // 删除内容
     @DeleteMapping("/delete/{id}")
     public String deleteContent(@PathVariable Long id) {

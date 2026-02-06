@@ -1,6 +1,6 @@
 package com.isport.service;
 
-import com.isport.model.Content;
+import com.isport.model.entity.Content;
 
 import java.util.List;
 

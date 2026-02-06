@@ -1,6 +1,6 @@
 package com.isport.mapper;
 
-import com.isport.model.LoginToken;
+import com.isport.model.entity.LoginToken;
 import java.time.LocalDateTime;
 
 public interface LoginTokenMapper {

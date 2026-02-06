@@ -1,7 +1,7 @@
 package com.isport.service.impl;
 
 import com.isport.mapper.CourtMapper;
-import com.isport.model.Court;
+import com.isport.model.entity.Court;
 import com.isport.service.CourtService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -19,7 +19,7 @@ public class CourtServiceImpl implements CourtService {
     }
 
     @Override
-    public Court getCourtById(Integer id) {
-        return courtMapper.selectById(id);
+    public Court getCourtById(String courtId) {
+        return courtMapper.selectById(courtId);
     }
 }

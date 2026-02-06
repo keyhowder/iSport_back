@@ -1,8 +1,9 @@
 package com.isport.controller;
 
+import com.isport.common.RequestContext;
 import com.isport.common.Response;
-import com.isport.model.Reservation;
-import com.isport.model.ReservationRequest;
+import com.isport.model.entity.Reservation;
+import com.isport.model.request.ReservationRequest;
 import com.isport.service.ReservationService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -34,10 +35,10 @@ public class ReservationController {
     @GetMapping("/list")
     public Response<?> getReservationList() {
         try {
-            // 从请求上下文获取当前登录用户ID
-            Integer userId = com.isport.common.RequestContext.getCurrentUserId();
-            logger.info("获取预约列表，用户ID: {}", userId);
-            var result = reservationService.getReservationList(userId.toString());
+            // 从请求上下文获取当前登录用户openid
+            String openid = RequestContext.getOpenid();
+            logger.info("获取预约列表，用户openid: {}", openid);
+            var result = reservationService.getReservationList(openid);
             return Response.success(result);
         } catch (Exception e) {
             logger.error("获取预约列表失败: {}", e.getMessage(), e);
@@ -71,10 +72,10 @@ public class ReservationController {
     @PostMapping("/cancel/{id}")
     public Response<?> cancelReservation(@PathVariable @NotNull(message = "预约ID不能为空") Integer id) {
         try {
-            // 从请求上下文获取当前登录用户ID
-            Integer userId = com.isport.common.RequestContext.getCurrentUserId();
-            logger.info("取消预约，预约ID: {}, 用户ID: {}", id, userId);
-            boolean result = reservationService.cancelReservation(id, userId.toString());
+            // 从请求上下文获取当前登录用户openid
+            String openid = com.isport.common.RequestContext.getOpenid();
+            logger.info("取消预约，预约ID: {}, 用户openid: {}", id, openid);
+            boolean result = reservationService.cancelReservation(id, openid);
             if (result) {
                 return Response.success("取消预约成功");
             } else {

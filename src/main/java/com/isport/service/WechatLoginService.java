@@ -1,8 +1,8 @@
 package com.isport.service;
 
-import com.isport.model.LoginResponse;
-import com.isport.model.User;
-import com.isport.model.WechatLoginRequest;
+import com.isport.model.response.LoginResponse;
+import com.isport.model.entity.User;
+import com.isport.model.request.WechatLoginRequest;
 
 public interface WechatLoginService {
     LoginResponse login(WechatLoginRequest request);

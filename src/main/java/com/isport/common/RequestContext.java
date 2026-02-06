@@ -1,6 +1,6 @@
 package com.isport.common;
 
-import com.isport.model.User;
+import com.isport.model.entity.User;
 
 /**
  * 请求上下文类，用于存储和获取请求相关的用户信息
@@ -9,31 +9,37 @@ import com.isport.model.User;
 public class RequestContext {
 
     // 使用ThreadLocal存储用户信息，确保线程安全
-    private static final ThreadLocal<User> userThreadLocal = new ThreadLocal<>();
-    private static final ThreadLocal<Integer> userIdThreadLocal = new ThreadLocal<>();
+    private static final ThreadLocal<String> openidThreadLocal = new ThreadLocal<>();
+    private static final ThreadLocal<String> traceIdThreadLocal = new ThreadLocal<>();
 
     /**
      * 设置当前用户
      */
     public static void setCurrentUser(User user) {
-        userThreadLocal.set(user);
         if (user != null) {
-            userIdThreadLocal.set(user.getId());
+            openidThreadLocal.set(user.getOpenid());
         }
     }
 
     /**
-     * 获取当前用户
+     * 获取用户openid
      */
-    public static User getCurrentUser() {
-        return userThreadLocal.get();
+    public static String getOpenid() {
+        return openidThreadLocal.get();
     }
 
     /**
-     * 获取当前用户ID
+     * 设置trace ID
      */
-    public static Integer getCurrentUserId() {
-        return userIdThreadLocal.get();
+    public static void setTraceId(String traceId) {
+        traceIdThreadLocal.set(traceId);
+    }
+
+    /**
+     * 获取trace ID
+     */
+    public static String getTraceId() {
+        return traceIdThreadLocal.get();
     }
 
     /**
@@ -41,7 +47,7 @@ public class RequestContext {
      * 必须在请求结束后调用，避免内存泄漏
      */
     public static void clear() {
-        userThreadLocal.remove();
-        userIdThreadLocal.remove();
+        openidThreadLocal.remove();
+        traceIdThreadLocal.remove();
     }
 }

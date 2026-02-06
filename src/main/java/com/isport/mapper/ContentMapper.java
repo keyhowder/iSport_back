@@ -1,6 +1,6 @@
 package com.isport.mapper;
 
-import com.isport.model.Content;
+import com.isport.model.entity.Content;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 

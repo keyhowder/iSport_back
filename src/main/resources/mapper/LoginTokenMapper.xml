@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.isport.mapper.LoginTokenMapper">
-    <resultMap id="LoginTokenResultMap" type="com.isport.model.LoginToken">
+    <resultMap id="LoginTokenResultMap" type="com.isport.model.entity.LoginToken">
         <id column="id" property="id" />
         <result column="openid" property="openid" />
         <result column="token" property="token" />
@@ -18,7 +18,7 @@
         SELECT * FROM login_token WHERE openid = #{openid}
     </select>
 
-    <insert id="insert" parameterType="com.isport.model.LoginToken">
+    <insert id="insert" parameterType="com.isport.model.entity.LoginToken">
         INSERT INTO login_token (openid, token, expire_time, create_time, update_time)
         VALUES (#{openid}, #{token}, #{expireTime}, NOW(), NOW())
     </insert>

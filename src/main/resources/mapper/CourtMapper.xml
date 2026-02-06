@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.isport.mapper.CourtMapper">
-    <resultMap id="CourtResultMap" type="com.isport.model.Court">
+    <resultMap id="CourtResultMap" type="com.isport.model.entity.Court">
         <id column="id" property="id" />
-        <result column="name" property="name" />
+        <result column="shop_id" property="shopId" />
+        <result column="shop_name" property="shopName" />
+        <result column="court_id" property="courtId" />
+        <result column="court_name" property="courtName" />
         <result column="status" property="status" />
         <result column="create_time" property="createTime" />
         <result column="update_time" property="updateTime" />
@@ -17,14 +20,17 @@
         SELECT * FROM court WHERE id = #{id}
     </select>
 
-    <insert id="insert" parameterType="com.isport.model.Court">
-        INSERT INTO court (name, status, create_time, update_time)
-        VALUES (#{name}, #{status}, NOW(), NOW())
+    <insert id="insert" parameterType="com.isport.model.entity.Court">
+        INSERT INTO court (shop_id, shop_name, court_id, court_name, status, create_time, update_time)
+        VALUES (#{shopId}, #{shopName}, #{courtId}, #{courtName}, #{status}, NOW(), NOW())
     </insert>
 
-    <update id="update" parameterType="com.isport.model.Court">
+    <update id="update" parameterType="com.isport.model.entity.Court">
         UPDATE court
-        SET name = #{name},
+        SET shop_id = #{shopId},
+            shop_name = #{shopName},
+            court_id = #{courtId},
+            court_name = #{courtName},
             status = #{status},
             update_time = NOW()
         WHERE id = #{id}

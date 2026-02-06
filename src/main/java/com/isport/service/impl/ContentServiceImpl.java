@@ -1,7 +1,7 @@
 package com.isport.service.impl;
 
 import com.isport.mapper.ContentMapper;
-import com.isport.model.Content;
+import com.isport.model.entity.Content;
 import com.isport.service.ContentService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

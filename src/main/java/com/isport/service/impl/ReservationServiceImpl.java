@@ -2,10 +2,10 @@ package com.isport.service.impl;
 
 import com.isport.mapper.CourtMapper;
 import com.isport.mapper.ReservationMapper;
-import com.isport.model.Court;
-import com.isport.model.CourtReservationStatus;
-import com.isport.model.Reservation;
-import com.isport.model.ReservationRequest;
+import com.isport.model.entity.Court;
+import com.isport.model.entity.CourtReservationStatus;
+import com.isport.model.entity.Reservation;
+import com.isport.model.request.ReservationRequest;
 import com.isport.service.ReservationService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -32,7 +32,7 @@ public class ReservationServiceImpl implements ReservationService {
     private ReservationMapper reservationMapper;
 
     // 使用ConcurrentHashMap存储锁对象，实现场地级别的并发控制
-    private final ConcurrentHashMap<Integer, ReentrantLock> courtLocks = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<String, ReentrantLock> courtLocks = new ConcurrentHashMap<>();
 
     @Override
     public List<CourtReservationStatus> getReservationList(String userId) {
@@ -56,8 +56,8 @@ public class ReservationServiceImpl implements ReservationService {
             while (currentTime.isBefore(endOfDay)) {
                 LocalDateTime nextHour = currentTime.plusHours(1);
                 CourtReservationStatus status = new CourtReservationStatus();
-                status.setCourtId(court.getId());
-                status.setCourtName(court.getName());
+                status.setCourtId(court.getCourtId());
+                status.setCourtName(court.getCourtName());
                 status.setStartTime(currentTime);
                 status.setEndTime(nextHour);
                 status.setAvailable(true);
@@ -89,7 +89,7 @@ public class ReservationServiceImpl implements ReservationService {
     @Override
     @Transactional
     public Reservation createReservation(ReservationRequest request) {
-        Integer courtId = request.getCourtId();
+        String courtId = request.getCourtId();
         LocalDateTime startTime = request.getStartTime();
         LocalDateTime endTime = request.getEndTime();
 
@@ -131,7 +131,7 @@ public class ReservationServiceImpl implements ReservationService {
             // 保存预约
             reservationMapper.insert(reservation);
             logger.info("用户 {} 成功预约场地 {}，时间: {} 到 {}",
-                    request.getUserName(), court.getName(), startTime, endTime);
+                    request.getUserName(), court.getCourtName(), startTime, endTime);
 
             return reservation;
         } finally {
