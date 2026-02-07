@@ -1,8 +1,10 @@
 package com.isport.model.entity;
 
+import com.isport.model.BaseModel;
 import java.time.LocalDateTime;
 
-public class LoginToken {
+public class LoginToken extends BaseModel {
+    private static final long serialVersionUID = 246813579L;
     private Integer id;
     private String openid;
     private String token;

@@ -1,8 +1,10 @@
 package com.isport.model.response;
 
+import com.isport.model.BaseModel;
 import com.isport.model.entity.User;
 
-public class LoginResponse {
+public class LoginResponse extends BaseModel {
+    private static final long serialVersionUID = 789456123L;
     private String token;
     private User user;
     private long expireTime;

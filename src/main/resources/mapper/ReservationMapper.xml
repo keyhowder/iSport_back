@@ -35,6 +35,14 @@
         AND status = 'RESERVED'
     </select>
 
+    <select id="selectByShopIdAndTimeRange" resultMap="ReservationResultMap">
+        SELECT * FROM reservation
+        WHERE shop_id = #{shopId}
+        AND start_time &lt; #{endTime}
+        AND end_time > #{startTime}
+        AND status = 'RESERVED'
+    </select>
+
     <select id="selectByCourtAndTimeRange" resultMap="ReservationResultMap">
         SELECT * FROM reservation
         WHERE court_id = #{courtId}
@@ -60,5 +68,23 @@
         AND start_time &lt; #{endTime}
         AND end_time > #{startTime}
         AND status = 'RESERVED'
+    </select>
+
+    <select id="countByUserIdAndShopIdAndDateRange" resultType="java.lang.Long">
+        SELECT COUNT(*)
+        FROM reservation
+        WHERE user_id = #{userId}
+        AND shop_id = #{shopId}
+        AND DATE(start_time) BETWEEN #{startDate} AND #{endDate}
+    </select>
+
+    <select id="selectByUserIdAndShopIdAndDateRange" resultMap="ReservationResultMap">
+        SELECT *
+        FROM reservation
+        WHERE user_id = #{userId}
+        AND shop_id = #{shopId}
+        AND DATE(start_time) BETWEEN #{startDate} AND #{endDate}
+        ORDER BY create_time DESC
+        LIMIT #{limit} OFFSET #{offset}
     </select>
 </mapper>

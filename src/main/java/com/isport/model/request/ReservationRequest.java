@@ -1,21 +1,16 @@
 package com.isport.model.request;
 
-import jakarta.validation.constraints.NotBlank;
+import com.isport.model.BaseModel;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Min;
 import java.time.LocalDateTime;
 
-public class ReservationRequest {
+public class ReservationRequest extends BaseModel {
+    private static final long serialVersionUID = 573914682L;
+    @NotNull(message = "门店ID不能为空")
+    private String shopId;
+    
     @NotNull(message = "场地ID不能为空")
     private String courtId;
-    
-    @NotBlank(message = "用户ID不能为空")
-    private String userId;
-    
-    @NotBlank(message = "用户名称不能为空")
-    private String userName;
-    
-    private String userAvatar;
     
     @NotNull(message = "开始时间不能为空")
     private LocalDateTime startTime;
@@ -29,30 +24,6 @@ public class ReservationRequest {
 
     public void setCourtId(String courtId) {
         this.courtId = courtId;
-    }
-
-    public String getUserId() {
-        return userId;
-    }
-
-    public void setUserId(String userId) {
-        this.userId = userId;
-    }
-
-    public String getUserName() {
-        return userName;
-    }
-
-    public void setUserName(String userName) {
-        this.userName = userName;
-    }
-
-    public String getUserAvatar() {
-        return userAvatar;
-    }
-
-    public void setUserAvatar(String userAvatar) {
-        this.userAvatar = userAvatar;
     }
 
     public LocalDateTime getStartTime() {
@@ -69,5 +40,13 @@ public class ReservationRequest {
 
     public void setEndTime(LocalDateTime endTime) {
         this.endTime = endTime;
+    }
+
+    public String getShopId() {
+        return shopId;
+    }
+
+    public void setShopId(String shopId) {
+        this.shopId = shopId;
     }
 }

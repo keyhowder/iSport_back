@@ -19,7 +19,17 @@ public class CourtServiceImpl implements CourtService {
     }
 
     @Override
+    public List<Court> getCourtsByShopId(String shopId) {
+        return courtMapper.selectByShopId(shopId);
+    }
+
+    @Override
     public Court getCourtById(String courtId) {
         return courtMapper.selectById(courtId);
+    }
+
+    @Override
+    public Court getCourtByShopIdAndCourtId(String shopId, String courtId) {
+        return courtMapper.selectByShopIdAndCourtId(shopId, courtId);
     }
 }

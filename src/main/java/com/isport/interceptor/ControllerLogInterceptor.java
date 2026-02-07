@@ -11,11 +11,10 @@ import org.slf4j.MDC;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
 import org.springframework.web.servlet.ModelAndView;
+import org.springframework.web.util.ContentCachingRequestWrapper;
 
-import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStreamReader;
-import java.util.stream.Collectors;
+import java.io.UnsupportedEncodingException;
 
 /**
  * 控制器日志拦截器
@@ -57,33 +56,31 @@ public class ControllerLogInterceptor implements HandlerInterceptor {
                 request.getRemoteAddr(),
                 request.getQueryString());
 
-        // 读取请求体（仅用于日志记录，不影响实际业务）
-        String requestBody = "";
-        try {
-            requestBody = new BufferedReader(new InputStreamReader(request.getInputStream()))
-                    .lines().collect(Collectors.joining("\n"));
-            // 重置输入流，以便后续处理
-            request.setAttribute("requestBody", requestBody);
-        } catch (IOException e) {
-            logger.warn("读取请求体失败: {}", e.getMessage());
-        }
-
         // 记录详细请求信息
         detailLogger.info("Request: {} {}", request.getMethod(), request.getRequestURI());
         detailLogger.info("Headers: {}", request.getHeaderNames());
-        if (!requestBody.isEmpty()) {
-            // 对请求体进行适当精简，避免记录过大的内容
-            String trimmedBody = requestBody.length() > 1000 ? requestBody.substring(0, 1000) + "..." : requestBody;
-            detailLogger.info("Request Body: {}", trimmedBody);
-        }
 
         return true;
     }
 
     @Override
     public void postHandle(HttpServletRequest request, HttpServletResponse response, Object handler, ModelAndView modelAndView) throws Exception {
-        // 此方法在控制器处理完成后调用，但在视图渲染前
-        // 这里可以添加一些额外的日志记录逻辑
+        // 读取请求体（仅用于日志记录，不影响实际业务）
+        String requestBody = "";
+        try {
+            if (request instanceof ContentCachingRequestWrapper) {
+                ContentCachingRequestWrapper wrapper = (ContentCachingRequestWrapper) request;
+                byte[] content = wrapper.getContentAsByteArray();
+                if (content.length > 0) {
+                    requestBody = new String(content, wrapper.getCharacterEncoding());
+                    // 对请求体进行适当精简，避免记录过大的内容
+                    String trimmedBody = requestBody.length() > 1000 ? requestBody.substring(0, 1000) + "..." : requestBody;
+                    detailLogger.info("Request Body: {}", trimmedBody);
+                }
+            }
+        } catch (UnsupportedEncodingException e) {
+            logger.warn("读取请求体失败: {}", e.getMessage());
+        }
     }
 
     @Override

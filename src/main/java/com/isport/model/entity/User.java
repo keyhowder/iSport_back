@@ -1,8 +1,10 @@
 package com.isport.model.entity;
 
+import com.isport.model.BaseModel;
 import java.time.LocalDateTime;
 
-public class User {
+public class User extends BaseModel {
+    private static final long serialVersionUID = 369258147L;
     private Integer id;
     private String openid;
     private String unionid;

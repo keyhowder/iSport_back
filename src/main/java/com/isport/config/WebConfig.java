@@ -4,8 +4,19 @@ import com.isport.interceptor.LoginInterceptor;
 import com.isport.interceptor.ControllerLogInterceptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.web.filter.OncePerRequestFilter;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+import org.springframework.web.util.ContentCachingRequestWrapper;
+
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
+import org.springframework.context.annotation.Bean;
+
+import java.io.IOException;
 
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
@@ -28,5 +39,27 @@ public class WebConfig implements WebMvcConfigurer {
         registry.addInterceptor(loginInterceptor)
                 .addPathPatterns("/api/**")
                 .excludePathPatterns("/api/hello", "/api/wechat/login", "/api/health/check", "/api/health/live");
+    }
+    
+    @Bean
+    public FilterRegistrationBean<RequestCachingFilter> requestCachingFilter() {
+        FilterRegistrationBean<RequestCachingFilter> registrationBean = new FilterRegistrationBean<>();
+        registrationBean.setFilter(new RequestCachingFilter());
+        registrationBean.addUrlPatterns("/*");
+        registrationBean.setOrder(1);
+        return registrationBean;
+    }
+    
+    /**
+     * 请求缓存过滤器，用于包装请求为ContentCachingRequestWrapper
+     * 这样拦截器和控制器都能读取请求体
+     */
+    public static class RequestCachingFilter extends OncePerRequestFilter {
+        @Override
+        protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
+            // 包装请求为ContentCachingRequestWrapper
+            ContentCachingRequestWrapper wrappedRequest = new ContentCachingRequestWrapper(request);
+            filterChain.doFilter(wrappedRequest, response);
+        }
     }
 }

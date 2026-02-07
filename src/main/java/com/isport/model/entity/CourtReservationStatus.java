@@ -1,14 +1,18 @@
 package com.isport.model.entity;
 
+import com.isport.model.BaseModel;
 import java.time.LocalDateTime;
 
-public class CourtReservationStatus {
+public class CourtReservationStatus extends BaseModel {
+    private static final long serialVersionUID = 482613579L;
+    private String shopId;
+    private String shopName;
     private String courtId;
     private String courtName;
     private LocalDateTime startTime;
     private LocalDateTime endTime;
     private boolean available;
-    private boolean isMine;
+    private boolean mine;
     private String reservedBy;
     private String userAvatar;
 
@@ -53,11 +57,11 @@ public class CourtReservationStatus {
     }
 
     public boolean isMine() {
-        return isMine;
+        return mine;
     }
 
     public void setMine(boolean mine) {
-        isMine = mine;
+        this.mine = mine;
     }
 
     public String getReservedBy() {
@@ -74,5 +78,21 @@ public class CourtReservationStatus {
 
     public void setUserAvatar(String userAvatar) {
         this.userAvatar = userAvatar;
+    }
+
+    public String getShopId() {
+        return shopId;
+    }
+
+    public void setShopId(String shopId) {
+        this.shopId = shopId;
+    }
+
+    public String getShopName() {
+        return shopName;
+    }
+
+    public void setShopName(String shopName) {
+        this.shopName = shopName;
     }
 }

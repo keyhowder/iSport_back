@@ -1,6 +1,9 @@
 package com.isport.model.request;
 
-public class WechatLoginRequest {
+import com.isport.model.BaseModel;
+
+public class WechatLoginRequest extends BaseModel {
+    private static final long serialVersionUID = 693571482L;
     private String code;
     private String encryptedData;
     private String iv;

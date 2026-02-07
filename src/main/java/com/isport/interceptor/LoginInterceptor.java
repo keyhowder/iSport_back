@@ -59,15 +59,14 @@ public class LoginInterceptor implements HandlerInterceptor {
             return handleUnauthorized(response, "无效的认证信息");
         }
 
-        // 验证token
-        boolean isValid = wechatLoginService.validateToken(token);
-        if (!isValid) {
+        // 验证token并获取用户信息（只查询一次数据库）
+        var user = wechatLoginService.getUserByToken(token);
+        if (user == null) {
             logger.warn("无效的登录token: {}", requestUri);
             return handleUnauthorized(response, "登录已过期，请重新登录");
         }
 
         // 验证成功，将用户信息存储到请求上下文中
-        var user = wechatLoginService.getUserByToken(token);
         RequestContext.setCurrentUser(user);
         logger.debug("登录态校验通过: {}, 用户ID: {}", requestUri, user.getId());
 

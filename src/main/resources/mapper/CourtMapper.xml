@@ -20,6 +20,14 @@
         SELECT * FROM court WHERE id = #{id}
     </select>
 
+    <select id="selectByShopId" parameterType="java.lang.String" resultMap="CourtResultMap">
+        SELECT * FROM court WHERE shop_id = #{shopId}
+    </select>
+
+    <select id="selectByShopIdAndCourtId" resultMap="CourtResultMap">
+        SELECT * FROM court WHERE shop_id = #{shopId} AND court_id = #{courtId}
+    </select>
+
     <insert id="insert" parameterType="com.isport.model.entity.Court">
         INSERT INTO court (shop_id, shop_name, court_id, court_name, status, create_time, update_time)
         VALUES (#{shopId}, #{shopName}, #{courtId}, #{courtName}, #{status}, NOW(), NOW())
