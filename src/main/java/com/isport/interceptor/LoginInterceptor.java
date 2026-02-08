@@ -28,6 +28,8 @@ public class LoginInterceptor implements HandlerInterceptor {
             "/api/wechat/login",
             "/api/health/check",
             "/api/health/live",
+            "/api/admin/**",
+            "/api/config/**",
             "/swagger-ui",
             "/v3/api-docs"
     };
@@ -35,13 +37,15 @@ public class LoginInterceptor implements HandlerInterceptor {
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         String requestUri = request.getRequestURI();
-        logger.debug("拦截请求: {}", requestUri);
+        logger.info("拦截请求: {}", requestUri);
 
         // 检查是否是不需要登录的路径
         for (String excludePath : EXCLUDE_PATHS) {
-            if (requestUri.startsWith(excludePath)) {
-                logger.debug("跳过登录校验: {}", requestUri);
+            if (matchPath(requestUri, excludePath)) {
+                logger.info("跳过登录校验: {}, 匹配模式: {}", requestUri, excludePath);
                 return true;
+            } else {
+                logger.info("路径不匹配: {}, 模式: {}", requestUri, excludePath);
             }
         }
 
@@ -96,5 +100,21 @@ public class LoginInterceptor implements HandlerInterceptor {
         writer.flush();
         writer.close();
         return false;
+    }
+
+    /**
+     * 路径匹配方法，支持通配符模式
+     * @param requestUri 请求路径
+     * @param pattern 匹配模式
+     * @return 是否匹配
+     */
+    private boolean matchPath(String requestUri, String pattern) {
+        // 如果模式以/**结尾，则检查请求路径是否以模式前缀开头
+        if (pattern.endsWith("/**")) {
+            String prefix = pattern.substring(0, pattern.length() - 3);
+            return requestUri.startsWith(prefix);
+        }
+        // 否则使用精确匹配
+        return requestUri.equals(pattern);
     }
 }

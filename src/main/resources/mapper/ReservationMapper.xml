@@ -8,66 +8,51 @@
         <result column="user_id" property="userId" />
         <result column="user_name" property="userName" />
         <result column="user_avatar" property="userAvatar" />
-        <result column="start_time" property="startTime" />
-        <result column="end_time" property="endTime" />
         <result column="status" property="status" />
         <result column="biz_date" property="bizDate" />
+        <result column="biz_hour" property="bizHour" />
+        <result column="deleted_at" property="deletedAt" />
         <result column="create_time" property="createTime" />
         <result column="update_time" property="updateTime" />
     </resultMap>
 
     <insert id="insert" parameterType="com.isport.model.entity.Reservation">
-        INSERT INTO reservation (shop_id, court_id, user_id, user_name, user_avatar, start_time, end_time, status, biz_date, create_time, update_time)
-        VALUES (#{shopId}, #{courtId}, #{userId}, #{userName}, #{userAvatar}, #{startTime}, #{endTime}, #{status}, #{bizDate}, NOW(), NOW())
+        INSERT INTO reservation (shop_id, court_id, user_id, user_name, user_avatar, status, biz_date, biz_hour, deleted_at, create_time, update_time)
+        VALUES (#{shopId}, #{courtId}, #{userId}, #{userName}, #{userAvatar}, #{status}, #{bizDate}, #{bizHour}, NULL, NOW(), NOW())
     </insert>
 
-    <update id="updateStatus">
+    <update id="softDelete">
         UPDATE reservation
-        SET status = #{status},
+        SET deleted_at = NOW(),
+            status = 'CANCELLED',
             update_time = NOW()
         WHERE id = #{id}
     </update>
 
-    <select id="selectByTimeRange" resultMap="ReservationResultMap">
-        SELECT * FROM reservation
-        WHERE start_time &lt; #{endTime}
-        AND end_time > #{startTime}
-        AND status = 'RESERVED'
-    </select>
-
-    <select id="selectByShopIdAndTimeRange" resultMap="ReservationResultMap">
+    <select id="selectByShopCourtDateHour" resultMap="ReservationResultMap">
         SELECT * FROM reservation
         WHERE shop_id = #{shopId}
-        AND start_time &lt; #{endTime}
-        AND end_time > #{startTime}
+        AND court_id = #{courtId}
+        AND biz_date = #{bizDate}
+        AND biz_hour = #{bizHour}
+        AND deleted_at IS NULL
         AND status = 'RESERVED'
     </select>
 
-    <select id="selectByCourtAndTimeRange" resultMap="ReservationResultMap">
+    <select id="selectByShopIdAndBizDate" resultMap="ReservationResultMap">
         SELECT * FROM reservation
-        WHERE court_id = #{courtId}
-        AND start_time &lt; #{endTime}
-        AND end_time > #{startTime}
+        WHERE shop_id = #{shopId}
+        AND biz_date = #{bizDate}
+        AND deleted_at IS NULL
         AND status = 'RESERVED'
     </select>
 
     <select id="selectById" parameterType="java.lang.Integer" resultMap="ReservationResultMap">
+        SELECT * FROM reservation WHERE id = #{id} AND deleted_at IS NULL
+    </select>
+
+    <select id="selectByIdWithDeleted" parameterType="java.lang.Integer" resultMap="ReservationResultMap">
         SELECT * FROM reservation WHERE id = #{id}
-    </select>
-
-    <select id="selectByUserId" parameterType="java.lang.String" resultMap="ReservationResultMap">
-        SELECT * FROM reservation
-        WHERE user_id = #{userId}
-        AND status = 'RESERVED'
-        ORDER BY start_time DESC
-    </select>
-
-    <select id="selectActiveReservations" resultMap="ReservationResultMap">
-        SELECT * FROM reservation
-        WHERE court_id = #{courtId}
-        AND start_time &lt; #{endTime}
-        AND end_time > #{startTime}
-        AND status = 'RESERVED'
     </select>
 
     <select id="countByUserIdAndShopIdAndDateRange" resultType="java.lang.Long">
@@ -75,7 +60,7 @@
         FROM reservation
         WHERE user_id = #{userId}
         AND shop_id = #{shopId}
-        AND DATE(start_time) BETWEEN #{startDate} AND #{endDate}
+        AND DATE(biz_date) BETWEEN #{startDate} AND #{endDate}
     </select>
 
     <select id="selectByUserIdAndShopIdAndDateRange" resultMap="ReservationResultMap">
@@ -83,8 +68,44 @@
         FROM reservation
         WHERE user_id = #{userId}
         AND shop_id = #{shopId}
-        AND DATE(start_time) BETWEEN #{startDate} AND #{endDate}
+        AND DATE(biz_date) BETWEEN #{startDate} AND #{endDate}
         ORDER BY create_time DESC
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+    <select id="countByUserIdAndShopIdAndBizDateAfter" resultType="java.lang.Long">
+        SELECT COUNT(*)
+        FROM reservation
+        WHERE user_id = #{userId}
+        AND shop_id = #{shopId}
+        AND biz_date &gt;= #{bizDate}
+    </select>
+
+    <select id="selectByUserIdAndShopIdAndBizDateAfter" resultMap="ReservationResultMap">
+        SELECT *
+        FROM reservation
+        WHERE user_id = #{userId}
+        AND shop_id = #{shopId}
+        AND biz_date &gt;= #{bizDate}
+        ORDER BY biz_date ASC, biz_hour ASC
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+    <select id="countByUserIdAndShopIdAndBizDateBefore" resultType="java.lang.Long">
+        SELECT COUNT(*)
+        FROM reservation
+        WHERE user_id = #{userId}
+        AND shop_id = #{shopId}
+        AND biz_date &lt;= #{bizDate}
+    </select>
+
+    <select id="selectByUserIdAndShopIdAndBizDateBefore" resultMap="ReservationResultMap">
+        SELECT *
+        FROM reservation
+        WHERE user_id = #{userId}
+        AND shop_id = #{shopId}
+        AND biz_date &lt;= #{bizDate}
+        ORDER BY biz_date DESC, biz_hour DESC
         LIMIT #{limit} OFFSET #{offset}
     </select>
 </mapper>

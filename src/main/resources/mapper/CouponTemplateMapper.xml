@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.isport.mapper.CouponTemplateMapper">
+    <resultMap id="couponTemplateMap" type="com.isport.model.entity.CouponTemplate">
+        <id column="id" property="id" />
+        <result column="name" property="name" />
+        <result column="type" property="type" />
+        <result column="face_value" property="faceValue" />
+        <result column="actual_amount" property="actualAmount" />
+        <result column="give_amount" property="giveAmount" />
+        <result column="period_days" property="periodDays" />
+        <result column="times" property="times" />
+        <result column="description" property="description" />
+        <result column="status" property="status" />
+        <result column="create_time" property="createTime" />
+        <result column="update_time" property="updateTime" />
+    </resultMap>
+
+    <select id="selectAll" resultMap="couponTemplateMap">
+        SELECT * FROM coupon_template ORDER BY create_time DESC
+    </select>
+
+    <select id="selectActive" resultMap="couponTemplateMap">
+        SELECT * FROM coupon_template WHERE status = 'ACTIVE' ORDER BY create_time DESC
+    </select>
+
+    <select id="selectById" resultMap="couponTemplateMap">
+        SELECT * FROM coupon_template WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.isport.model.entity.CouponTemplate">
+        INSERT INTO coupon_template (
+            name, type, face_value, actual_amount, give_amount, period_days, times, description, status
+        ) VALUES (
+            #{name}, #{type}, #{faceValue}, #{actualAmount}, #{giveAmount}, #{periodDays}, #{times}, #{description}, #{status}
+        )
+    </insert>
+
+    <update id="update" parameterType="com.isport.model.entity.CouponTemplate">
+        UPDATE coupon_template SET
+            name = #{name},
+            type = #{type},
+            face_value = #{faceValue},
+            actual_amount = #{actualAmount},
+            give_amount = #{giveAmount},
+            period_days = #{periodDays},
+            times = #{times},
+            description = #{description},
+            status = #{status}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM coupon_template WHERE id = #{id}
+    </delete>
+</mapper>

@@ -2,7 +2,6 @@ package com.isport.model.request;
 
 import com.isport.model.BaseModel;
 import jakarta.validation.constraints.NotNull;
-import java.time.LocalDate;
 
 public class MyReservationsRequest extends BaseModel {
     private static final long serialVersionUID = 87654321L;
@@ -10,9 +9,10 @@ public class MyReservationsRequest extends BaseModel {
     @NotNull(message = "门店ID不能为空")
     private String shopId;
     
-    private LocalDate startDate;
+    @NotNull(message = "预约类型不能为空")
+    private String reservationType; // RESERVED(已预约), FINISHED（已完成）
     
-    private LocalDate endDate;
+    private String bizDate; // 默认是今天
     
     private Integer pageNum = 1;
     
@@ -26,20 +26,20 @@ public class MyReservationsRequest extends BaseModel {
         this.shopId = shopId;
     }
 
-    public LocalDate getStartDate() {
-        return startDate;
+    public String getReservationType() {
+        return reservationType;
     }
 
-    public void setStartDate(LocalDate startDate) {
-        this.startDate = startDate;
+    public void setReservationType(String reservationType) {
+        this.reservationType = reservationType;
     }
 
-    public LocalDate getEndDate() {
-        return endDate;
+    public String getBizDate() {
+        return bizDate;
     }
 
-    public void setEndDate(LocalDate endDate) {
-        this.endDate = endDate;
+    public void setBizDate(String bizDate) {
+        this.bizDate = bizDate;
     }
 
     public Integer getPageNum() {

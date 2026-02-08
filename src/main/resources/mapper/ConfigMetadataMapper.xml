@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.isport.mapper.ConfigMetadataMapper">
+    <resultMap id="ConfigMetadataResultMap" type="com.isport.model.entity.ConfigMetadata">
+        <id column="id" property="id" />
+        <result column="code" property="code" />
+        <result column="name" property="name" />
+        <result column="description" property="description" />
+        <result column="data_structure" property="dataStructure" />
+        <result column="category" property="category" />
+        <result column="status" property="status" />
+        <result column="create_time" property="createTime" />
+        <result column="update_time" property="updateTime" />
+    </resultMap>
+
+    <insert id="insert" parameterType="com.isport.model.entity.ConfigMetadata">
+        INSERT INTO config_metadata (code, name, description, data_structure, category, status)
+        VALUES (#{code}, #{name}, #{description}, #{dataStructure}, #{category}, #{status})
+    </insert>
+
+    <update id="update" parameterType="com.isport.model.entity.ConfigMetadata">
+        UPDATE config_metadata
+        SET name = #{name},
+            description = #{description},
+            data_structure = #{dataStructure},
+            category = #{category},
+            status = #{status}
+        WHERE code = #{code}
+    </update>
+
+    <delete id="deleteByCode" parameterType="java.lang.String">
+        DELETE FROM config_metadata WHERE code = #{code}
+    </delete>
+
+    <select id="selectByCode" parameterType="java.lang.String" resultMap="ConfigMetadataResultMap">
+        SELECT * FROM config_metadata WHERE code = #{code}
+    </select>
+
+    <select id="selectAll" resultMap="ConfigMetadataResultMap">
+        SELECT * FROM config_metadata ORDER BY create_time DESC
+    </select>
+
+    <select id="selectByCategory" parameterType="java.lang.String" resultMap="ConfigMetadataResultMap">
+        SELECT * FROM config_metadata WHERE category = #{category} ORDER BY create_time DESC
+    </select>
+
+    <select id="selectByStatus" parameterType="java.lang.String" resultMap="ConfigMetadataResultMap">
+        SELECT * FROM config_metadata WHERE status = #{status} ORDER BY create_time DESC
+    </select>
+</mapper>

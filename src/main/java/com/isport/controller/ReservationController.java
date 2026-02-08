@@ -14,6 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -60,17 +61,17 @@ public class ReservationController {
 
     /**
      * 创建预约
-     * 每次预约可以预约1小时及以上，但必须连续
+     * 支持一次性预约多个场地，每个场地可以预约多个小时段
      */
     @PostMapping("/create")
     public Response<?> createReservation(@Valid @RequestBody ReservationRequest request) {
         try {
             // 从请求上下文获取当前登录用户openid
             String openid = RequestContext.getOpenid();
-            logger.info("创建预约，用户openid: {}, 门店: {}, 场地: {}, 时间: {} 到 {}",
-                    openid, request.getShopId(), request.getCourtId(), request.getStartTime(), request.getEndTime());
-            Reservation reservation = reservationService.createReservation(request);
-            return Response.success(reservation);
+            logger.info("创建预约，用户openid: {}, 门店: {}, 预约项数量: {}",
+                    openid, request.getShopId(), request.getReservationItems().size());
+            List<Reservation> reservations = reservationService.createReservation(request);
+            return Response.success(reservations);
         } catch (IllegalArgumentException e) {
             logger.error("创建预约失败: {}", e.getMessage());
             return Response.fail(400, e.getMessage());
@@ -106,9 +107,9 @@ public class ReservationController {
 
     /**
      * 获取我的预约记录
-     * 查询起始日期内、特定门店下，当前用户的所有预约记录
-     * 起始日期如果没传，默认是当前日期3个月内
-     * 输出结果按照预约操作的时间倒序
+     * 查询特定门店下，当前用户的所有预约记录
+     * 预约类型：RESERVED(已预约), FINISHED（已完成）
+     * bizDate默认是今天
      * 支持分页处理
      */
     @PostMapping("/my/list")
@@ -117,15 +118,21 @@ public class ReservationController {
             // 从请求上下文获取当前登录用户openid
             String openid = RequestContext.getOpenid();
             String shopId = request.getShopId();
-            java.time.LocalDate startDate = request.getStartDate();
-            java.time.LocalDate endDate = request.getEndDate();
+            String reservationType = request.getReservationType();
+            String bizDate = request.getBizDate();
             int pageNum = request.getPageNum();
             int pageSize = request.getPageSize();
             
-            logger.info("获取我的预约记录，用户openid: {}, 门店: {}, 开始日期: {}, 结束日期: {}, 页码: {}, 每页大小: {}", 
-                    openid, shopId, startDate, endDate, pageNum, pageSize);
+            // 验证预约类型
+            if (!"RESERVED".equals(reservationType) && !"FINISHED".equals(reservationType)) {
+                logger.warn("获取我的预约记录失败: 预约类型无效");
+                return Response.fail(400, "预约类型无效，必须是RESERVED或FINISHED");
+            }
             
-            var result = reservationService.getMyReservations(openid, shopId, startDate, endDate, pageNum, pageSize);
+            logger.info("获取我的预约记录，用户openid: {}, 门店: {}, 预约类型: {}, 业务日期: {}, 页码: {}, 每页大小: {}", 
+                    openid, shopId, reservationType, bizDate, pageNum, pageSize);
+            
+            var result = reservationService.getMyReservations(openid, shopId, reservationType, bizDate, pageNum, pageSize);
             return Response.success(result);
         } catch (IllegalArgumentException e) {
             logger.error("获取我的预约记录失败: {}", e.getMessage());

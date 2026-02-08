@@ -38,7 +38,7 @@ public class WebConfig implements WebMvcConfigurer {
         // 注册登录态校验拦截器
         registry.addInterceptor(loginInterceptor)
                 .addPathPatterns("/api/**")
-                .excludePathPatterns("/api/hello", "/api/wechat/login", "/api/health/check", "/api/health/live");
+                .excludePathPatterns("/api/hello", "/api/wechat/login", "/api/health/check", "/api/health/live", "/api/admin/**", "/api/config/**");
     }
     
     @Bean

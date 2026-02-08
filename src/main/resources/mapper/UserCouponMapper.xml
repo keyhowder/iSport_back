@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.isport.mapper.UserCouponMapper">
+    <resultMap id="userCouponMap" type="com.isport.model.entity.UserCoupon">
+        <id column="id" property="id" />
+        <result column="template_id" property="templateId" />
+        <result column="openid" property="openid" />
+        <result column="coupon_no" property="couponNo" />
+        <result column="type" property="type" />
+        <result column="status" property="status" />
+        <result column="start_time" property="startTime" />
+        <result column="end_time" property="endTime" />
+        <result column="remaining_times" property="remainingTimes" />
+        <result column="balance" property="balance" />
+        <result column="create_time" property="createTime" />
+        <result column="update_time" property="updateTime" />
+    </resultMap>
+
+    <select id="selectByOpenid" resultMap="userCouponMap">
+        SELECT * FROM user_coupon WHERE openid = #{openid} ORDER BY create_time DESC
+    </select>
+
+    <select id="selectByOpenidAndStatus" resultMap="userCouponMap">
+        SELECT * FROM user_coupon WHERE openid = #{openid} AND status = #{status} ORDER BY create_time DESC
+    </select>
+
+    <select id="selectById" resultMap="userCouponMap">
+        SELECT * FROM user_coupon WHERE id = #{id}
+    </select>
+
+    <select id="selectByCouponNo" resultMap="userCouponMap">
+        SELECT * FROM user_coupon WHERE coupon_no = #{couponNo}
+    </select>
+
+    <insert id="insert" parameterType="com.isport.model.entity.UserCoupon">
+        INSERT INTO user_coupon (
+            template_id, openid, coupon_no, type, status, start_time, end_time, remaining_times, balance
+        ) VALUES (
+            #{templateId}, #{openid}, #{couponNo}, #{type}, #{status}, #{startTime}, #{endTime}, #{remainingTimes}, #{balance}
+        )
+    </insert>
+
+    <update id="update" parameterType="com.isport.model.entity.UserCoupon">
+        UPDATE user_coupon SET
+            type = #{type},
+            status = #{status},
+            start_time = #{startTime},
+            end_time = #{endTime},
+            remaining_times = #{remainingTimes},
+            balance = #{balance}
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateStatus">
+        UPDATE user_coupon SET status = #{status} WHERE id = #{id}
+    </update>
+
+    <update id="updateRemainingTimes">
+        UPDATE user_coupon SET remaining_times = #{remainingTimes} WHERE id = #{id}
+    </update>
+
+    <update id="updateBalance">
+        UPDATE user_coupon SET balance = #{balance} WHERE id = #{id}
+    </update>
+
+    <select id="selectExpired" resultMap="userCouponMap">
+        SELECT * FROM user_coupon WHERE status = 'UNUSED' AND end_time &lt; NOW()
+    </select>
+</mapper>

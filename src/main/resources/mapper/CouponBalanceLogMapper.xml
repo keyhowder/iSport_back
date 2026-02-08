@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.isport.mapper.CouponBalanceLogMapper">
+    <resultMap id="couponBalanceLogMap" type="com.isport.model.entity.CouponBalanceLog">
+        <id column="id" property="id" />
+        <result column="coupon_id" property="couponId" />
+        <result column="openid" property="openid" />
+        <result column="type" property="type" />
+        <result column="amount" property="amount" />
+        <result column="times" property="times" />
+        <result column="before_balance" property="beforeBalance" />
+        <result column="after_balance" property="afterBalance" />
+        <result column="before_times" property="beforeTimes" />
+        <result column="after_times" property="afterTimes" />
+        <result column="description" property="description" />
+        <result column="create_time" property="createTime" />
+    </resultMap>
+
+    <insert id="insert" parameterType="com.isport.model.entity.CouponBalanceLog">
+        INSERT INTO coupon_balance_log (
+            coupon_id, openid, type, amount, times, before_balance, after_balance, before_times, after_times, description
+        ) VALUES (
+            #{couponId}, #{openid}, #{type}, #{amount}, #{times}, #{beforeBalance}, #{afterBalance}, #{beforeTimes}, #{afterTimes}, #{description}
+        )
+    </insert>
+
+    <select id="selectByCouponId" resultMap="couponBalanceLogMap">
+        SELECT * FROM coupon_balance_log WHERE coupon_id = #{couponId} ORDER BY create_time DESC
+    </select>
+
+    <select id="selectByOpenid" resultMap="couponBalanceLogMap">
+        SELECT * FROM coupon_balance_log WHERE openid = #{openid} ORDER BY create_time DESC
+    </select>
+</mapper>

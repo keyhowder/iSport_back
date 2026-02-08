@@ -2,18 +2,19 @@ package com.isport.mapper;
 
 import com.isport.model.entity.Reservation;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.List;
 
 public interface ReservationMapper {
     int insert(Reservation reservation);
-    int updateStatus(Integer id, String status);
-    List<Reservation> selectByTimeRange(LocalDateTime startTime, LocalDateTime endTime);
-    List<Reservation> selectByShopIdAndTimeRange(String shopId, LocalDateTime startTime, LocalDateTime endTime);
-    List<Reservation> selectByCourtAndTimeRange(String courtId, LocalDateTime startTime, LocalDateTime endTime);
+    int softDelete(Integer id);
+    List<Reservation> selectByShopCourtDateHour(String shopId, String courtId, String bizDate, Integer bizHour);
+    List<Reservation> selectByShopIdAndBizDate(String shopId, String bizDate);
     Reservation selectById(Integer id);
-    List<Reservation> selectByUserId(String userId);
-    List<Reservation> selectActiveReservations(String courtId, LocalDateTime startTime, LocalDateTime endTime);
+    Reservation selectByIdWithDeleted(Integer id);
     long countByUserIdAndShopIdAndDateRange(String userId, String shopId, LocalDate startDate, LocalDate endDate);
     List<Reservation> selectByUserIdAndShopIdAndDateRange(String userId, String shopId, LocalDate startDate, LocalDate endDate, int offset, int limit);
+    long countByUserIdAndShopIdAndBizDateAfter(String userId, String shopId, String bizDate);
+    List<Reservation> selectByUserIdAndShopIdAndBizDateAfter(String userId, String shopId, String bizDate, int offset, int limit);
+    long countByUserIdAndShopIdAndBizDateBefore(String userId, String shopId, String bizDate);
+    List<Reservation> selectByUserIdAndShopIdAndBizDateBefore(String userId, String shopId, String bizDate, int offset, int limit);
 }

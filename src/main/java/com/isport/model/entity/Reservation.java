@@ -11,10 +11,10 @@ public class Reservation extends BaseModel {
     private String userId;
     private String userName;
     private String userAvatar;
-    private LocalDateTime startTime;
-    private LocalDateTime endTime;
     private String status;
     private String bizDate;
+    private Integer bizHour;
+    private LocalDateTime deletedAt;
     private LocalDateTime createTime;
     private LocalDateTime updateTime;
 
@@ -66,22 +66,6 @@ public class Reservation extends BaseModel {
         this.userAvatar = userAvatar;
     }
 
-    public LocalDateTime getStartTime() {
-        return startTime;
-    }
-
-    public void setStartTime(LocalDateTime startTime) {
-        this.startTime = startTime;
-    }
-
-    public LocalDateTime getEndTime() {
-        return endTime;
-    }
-
-    public void setEndTime(LocalDateTime endTime) {
-        this.endTime = endTime;
-    }
-
     public String getStatus() {
         return status;
     }
@@ -96,6 +80,22 @@ public class Reservation extends BaseModel {
 
     public void setBizDate(String bizDate) {
         this.bizDate = bizDate;
+    }
+
+    public Integer getBizHour() {
+        return bizHour;
+    }
+
+    public void setBizHour(Integer bizHour) {
+        this.bizHour = bizHour;
+    }
+
+    public LocalDateTime getDeletedAt() {
+        return deletedAt;
+    }
+
+    public void setDeletedAt(LocalDateTime deletedAt) {
+        this.deletedAt = deletedAt;
     }
 
     public LocalDateTime getCreateTime() {
