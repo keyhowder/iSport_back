@@ -14,6 +14,7 @@ public class Reservation extends BaseModel {
     private String status;
     private String bizDate;
     private Integer bizHour;
+    private String bizTime;
     private LocalDateTime deletedAt;
     private LocalDateTime createTime;
     private LocalDateTime updateTime;
@@ -88,6 +89,14 @@ public class Reservation extends BaseModel {
 
     public void setBizHour(Integer bizHour) {
         this.bizHour = bizHour;
+    }
+
+    public String getBizTime() {
+        return bizTime;
+    }
+
+    public void setBizTime(String bizTime) {
+        this.bizTime = bizTime;
     }
 
     public LocalDateTime getDeletedAt() {

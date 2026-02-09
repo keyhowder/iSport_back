@@ -12,8 +12,6 @@ public class MyReservationsRequest extends BaseModel {
     @NotNull(message = "预约类型不能为空")
     private String reservationType; // RESERVED(已预约), FINISHED（已完成）
     
-    private String bizDate; // 默认是今天
-    
     private Integer pageNum = 1;
     
     private Integer pageSize = 10;
@@ -32,14 +30,6 @@ public class MyReservationsRequest extends BaseModel {
 
     public void setReservationType(String reservationType) {
         this.reservationType = reservationType;
-    }
-
-    public String getBizDate() {
-        return bizDate;
-    }
-
-    public void setBizDate(String bizDate) {
-        this.bizDate = bizDate;
     }
 
     public Integer getPageNum() {

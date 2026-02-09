@@ -119,7 +119,6 @@ public class ReservationController {
             String openid = RequestContext.getOpenid();
             String shopId = request.getShopId();
             String reservationType = request.getReservationType();
-            String bizDate = request.getBizDate();
             int pageNum = request.getPageNum();
             int pageSize = request.getPageSize();
             
@@ -129,10 +128,10 @@ public class ReservationController {
                 return Response.fail(400, "预约类型无效，必须是RESERVED或FINISHED");
             }
             
-            logger.info("获取我的预约记录，用户openid: {}, 门店: {}, 预约类型: {}, 业务日期: {}, 页码: {}, 每页大小: {}", 
-                    openid, shopId, reservationType, bizDate, pageNum, pageSize);
+            logger.info("获取我的预约记录，用户openid: {}, 门店: {}, 预约类型: {}, 页码: {}, 每页大小: {}",
+                    openid, shopId, reservationType, pageNum, pageSize);
             
-            var result = reservationService.getMyReservations(openid, shopId, reservationType, bizDate, pageNum, pageSize);
+            var result = reservationService.getMyReservations(openid, shopId, reservationType, pageNum, pageSize);
             return Response.success(result);
         } catch (IllegalArgumentException e) {
             logger.error("获取我的预约记录失败: {}", e.getMessage());

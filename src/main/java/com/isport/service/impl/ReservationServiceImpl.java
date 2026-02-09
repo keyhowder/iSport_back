@@ -174,6 +174,9 @@ public class ReservationServiceImpl implements ReservationService {
                 reservation.setStatus("RESERVED");
                 reservation.setBizDate(bizDate);
                 reservation.setBizHour(bizHour);
+                // 生成bizTime字段，格式：2025-01-01-00
+                String bizTime = String.format("%s-%02d", bizDate, bizHour);
+                reservation.setBizTime(bizTime);
 
                 // 保存预约
                 reservationMapper.insert(reservation);
@@ -237,11 +240,11 @@ public class ReservationServiceImpl implements ReservationService {
     }
 
     @Override
-    public PageResponse<Reservation> getMyReservations(String userId, String shopId, String reservationType, String bizDate, int pageNum, int pageSize) {
-        // 处理bizDate默认值：如果没传，默认是今天
-        if (bizDate == null || bizDate.isEmpty()) {
-            bizDate = LocalDate.now().toString();
-        }
+    public PageResponse<Reservation> getMyReservations(String userId, String shopId, String reservationType, int pageNum, int pageSize) {
+
+        // 生成当前时间的bizTime格式，格式：2025-01-01-00
+        LocalDate today = LocalDate.now();
+        String bizTime = String.format("%s-00", today.toString());
 
         // 计算分页参数
         int offset = (pageNum - 1) * pageSize;
@@ -252,12 +255,12 @@ public class ReservationServiceImpl implements ReservationService {
         
         if ("RESERVED".equals(reservationType)) {
             // 已预约：从今天开始往未来的预约记录，按照biz_date正序
-            total = reservationMapper.countByUserIdAndShopIdAndBizDateAfter(userId, shopId, bizDate);
-            reservations = reservationMapper.selectByUserIdAndShopIdAndBizDateAfter(userId, shopId, bizDate, offset, pageSize);
+            total = reservationMapper.countByUserIdAndShopIdAndBizDateAfter(userId, shopId, bizTime);
+            reservations = reservationMapper.selectByUserIdAndShopIdAndBizDateAfter(userId, shopId, bizTime, offset, pageSize);
         } else {
             // 已完成：从今天往回推的预约记录，按照biz_date倒序
-            total = reservationMapper.countByUserIdAndShopIdAndBizDateBefore(userId, shopId, bizDate);
-            reservations = reservationMapper.selectByUserIdAndShopIdAndBizDateBefore(userId, shopId, bizDate, offset, pageSize);
+            total = reservationMapper.countByUserIdAndShopIdAndBizDateBefore(userId, shopId, bizTime);
+            reservations = reservationMapper.selectByUserIdAndShopIdAndBizDateBefore(userId, shopId, bizTime, offset, pageSize);
         }
 
         // 构建分页响应

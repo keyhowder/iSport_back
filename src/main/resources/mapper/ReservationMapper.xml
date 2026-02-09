@@ -11,14 +11,15 @@
         <result column="status" property="status" />
         <result column="biz_date" property="bizDate" />
         <result column="biz_hour" property="bizHour" />
+        <result column="biz_time" property="bizTime" />
         <result column="deleted_at" property="deletedAt" />
         <result column="create_time" property="createTime" />
         <result column="update_time" property="updateTime" />
     </resultMap>
 
     <insert id="insert" parameterType="com.isport.model.entity.Reservation">
-        INSERT INTO reservation (shop_id, court_id, user_id, user_name, user_avatar, status, biz_date, biz_hour, deleted_at, create_time, update_time)
-        VALUES (#{shopId}, #{courtId}, #{userId}, #{userName}, #{userAvatar}, #{status}, #{bizDate}, #{bizHour}, NULL, NOW(), NOW())
+        INSERT INTO reservation (shop_id, court_id, user_id, user_name, user_avatar, status, biz_date, biz_hour, biz_time, deleted_at, create_time, update_time)
+        VALUES (#{shopId}, #{courtId}, #{userId}, #{userName}, #{userAvatar}, #{status}, #{bizDate}, #{bizHour}, #{bizTime}, NULL, NOW(), NOW())
     </insert>
 
     <update id="softDelete">
@@ -78,7 +79,7 @@
         FROM reservation
         WHERE user_id = #{userId}
         AND shop_id = #{shopId}
-        AND biz_date &gt;= #{bizDate}
+        AND biz_time &gt;= #{bizTime}
     </select>
 
     <select id="selectByUserIdAndShopIdAndBizDateAfter" resultMap="ReservationResultMap">
@@ -86,8 +87,8 @@
         FROM reservation
         WHERE user_id = #{userId}
         AND shop_id = #{shopId}
-        AND biz_date &gt;= #{bizDate}
-        ORDER BY biz_date ASC, biz_hour ASC
+        AND biz_time &gt;= #{bizTime}
+        ORDER BY biz_time ASC
         LIMIT #{limit} OFFSET #{offset}
     </select>
 
@@ -96,7 +97,7 @@
         FROM reservation
         WHERE user_id = #{userId}
         AND shop_id = #{shopId}
-        AND biz_date &lt;= #{bizDate}
+        AND biz_time &lt;= #{bizTime}
     </select>
 
     <select id="selectByUserIdAndShopIdAndBizDateBefore" resultMap="ReservationResultMap">
@@ -104,8 +105,8 @@
         FROM reservation
         WHERE user_id = #{userId}
         AND shop_id = #{shopId}
-        AND biz_date &lt;= #{bizDate}
-        ORDER BY biz_date DESC, biz_hour DESC
+        AND biz_time &lt;= #{bizTime}
+        ORDER BY biz_time DESC
         LIMIT #{limit} OFFSET #{offset}
     </select>
 </mapper>

@@ -11,5 +11,5 @@ public interface ReservationService {
     List<ReservationListResponse> getReservationList(String userId, String shopId, String bizDate);
     List<Reservation> createReservation(ReservationRequest request);
     boolean cancelReservation(Integer reservationId, String userId);
-    PageResponse<Reservation> getMyReservations(String userId, String shopId, String reservationType, String bizDate, int pageNum, int pageSize);
+    PageResponse<Reservation> getMyReservations(String userId, String shopId, String reservationType, int pageNum, int pageSize);
 }

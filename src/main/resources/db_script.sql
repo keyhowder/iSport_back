@@ -32,6 +32,7 @@ CREATE TABLE IF NOT EXISTS reservation (
     status VARCHAR(20) NOT NULL DEFAULT 'RESERVED' COMMENT '预约状态: RESERVED(已预约), CANCELLED(已取消)',
     biz_date VARCHAR(255) COMMENT '日期',
     biz_hour INT COMMENT '小时',
+    biz_time VARCHAR(20) COMMENT '日期时间组合，格式：2025-01-01-00',
     deleted_at DATETIME DEFAULT NULL COMMENT '删除时间（软删除标记）',
     create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     update_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
@@ -39,8 +40,6 @@ CREATE TABLE IF NOT EXISTS reservation (
 
 -- 添加部分唯一索引，只对有效预约生效
 CREATE UNIQUE INDEX uk_reservation_active ON reservation (shop_id, court_id, biz_date, biz_hour, deleted_at) ;
-
-
 
 -- ==================== 用户和登录表 ====================
 
